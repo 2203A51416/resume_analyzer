@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>ATS Score</h2>
+
+    <div class="score-ring" style="--score: {{ score }}">
+        <div class="score">{{ score }}%</div>
+    </div>
+
+    <h3 class="verdict">{{ verdict }}</h3>
+    <p class="message">{{ message }}</p>
+
+    {% if match %}
+        <div class="match-box">
+            <h4>Job Description Match 🎯</h4>
+            <div class="match-score">{{ match }}% Match</div>
+        </div>
+    {% endif %}
+
+    {% if penalties %}
+        <div class="penalty-box">
+            <h4>Recruiter Observations ⚠</h4>
+            {% for p in penalties %}
+                <div class="penalty">{{ p }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h3>Missing Keywords</h3>
+
+    <div class="keywords">
+        {% if keywords %}
+            {% for word in keywords %}
+                <span class="badge">{{ word }}</span>
+            {% endfor %}
+        {% else %}
+            <span class="good">No major keywords missing 🎉</span>
+        {% endif %}
+    </div>
+
+    <br><br>
+    <a href="/">⬅ Analyze Another Resume</a>
+
+</div>
+
+</body>
+</html>
